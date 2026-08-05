@@ -353,9 +353,12 @@ a[data-role=button] {
 
 .countIndicator,
 .fullSyncIndicator,
-.mediaSourceIndicator,
-.playedIndicator {
+.mediaSourceIndicator {
     background: #00a4dc;
+}
+
+.playedIndicator {
+    background: #b2ff59;
 }
 
 .fullSyncIndicator {

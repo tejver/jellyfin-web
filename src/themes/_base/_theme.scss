@@ -10,6 +10,7 @@ $background-default: palette.$background-default !default;
 $background-defaultImage: none !default;
 $background-paper: palette.$background-paper !default;
 $primary-main: palette.$primary-main !default;
+$primary-played: palette.$primary-played !default;
 $primary-dark: palette.$primary-dark !default;
 $primary-light: palette.$primary-light !default;
 $primary-hover: palette.$primary-hover !default;
@@ -358,9 +359,13 @@ a[data-role=button],
 
 .countIndicator,
 .fullSyncIndicator,
-.mediaSourceIndicator,
-.playedIndicator {
+.mediaSourceIndicator {
     background: var(--jf-palette-primary-main, $primary-main);
+    color: var(--jf-palette-primary-contrastText, $primary-contrastText);
+}
+
+.playedIndicator {
+    background: var(--jf-palette-primary-played, $primary-played);
     color: var(--jf-palette-primary-contrastText, $primary-contrastText);
 }
 

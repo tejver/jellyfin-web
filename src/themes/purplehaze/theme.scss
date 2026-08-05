@@ -431,9 +431,12 @@ a[data-role=button] {
 
 .countIndicator,
 .fullSyncIndicator,
-.mediaSourceIndicator,
-.playedIndicator {
+.mediaSourceIndicator {
     background: rgb(12, 232, 214);
+}
+
+.playedIndicator {
+    background: rgb(178, 255, 89);
 }
 
 .fullSyncIndicator {
