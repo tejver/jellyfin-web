@@ -65,7 +65,7 @@ const enablePlayedIndicator = (item: ItemDto) => {
 };
 
 const formatCountIndicator = (count: number) => {
-    return count >= 100 ? '99+' : count.toString();
+    return count.toString();
 };
 
 const useIndicator = (item: ItemDto) => {
@@ -154,15 +154,25 @@ const useIndicator = (item: ItemDto) => {
     const getPlayedIndicator = () => {
         if (enablePlayedIndicator(item)) {
             const userData = item.UserData;
-            if (userData?.UnplayedItemCount) {
+            if (userData?.UnplayedItemCount && userData?.TotalCount) {
                 return (
                     <Box className='countIndicator indicator unplayedItemCount'>
-                        {formatCountIndicator(userData.UnplayedItemCount)}
+                        {formatCountIndicator(userData.UnplayedItemCount)}<br />{formatCountIndicator(userData?.TotalCount)} 
                     </Box>
                 );
             }
-
-            if (
+            else if (
+                ((userData?.PlayedPercentage
+                    && userData?.PlayedPercentage >= 100)
+                || userData?.Played) && (userData?.TotalCount)
+            ) {
+                return (
+                    <Box className='playedIndicator indicator'>
+                        {formatCountIndicator(userData?.TotalCount)}
+                    </Box>
+                );
+            }
+            else if (
                 (userData?.PlayedPercentage
                     && userData?.PlayedPercentage >= 100)
                 || userData?.Played

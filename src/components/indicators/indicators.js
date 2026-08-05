@@ -78,10 +78,12 @@ export function getPlayedIndicatorHtml(item) {
     if (enablePlayedIndicator(item)) {
         const userData = item.UserData || {};
         if (userData.UnplayedItemCount) {
-            return '<div class="countIndicator indicator">' + formatCountIndicator(userData.UnplayedItemCount) + '</div>';
+            return '<div class="countIndicator indicator">' + formatCountIndicator(userData.UnplayedItemCount) + '<br />' + formatCountIndicator(userData.TotalCount) + '</div>';
         }
-
-        if (userData.PlayedPercentage && userData.PlayedPercentage >= 100 || (userData.Played)) {
+        else if ((userData.PlayedPercentage && userData.PlayedPercentage >= 100 || (userData.Played)) && (userData.TotalCount)) {
+            return '<div class="playedIndicator indicator">' + formatCountIndicator(userData.TotalCount) + '</div>';
+        }
+        else if (userData.PlayedPercentage && userData.PlayedPercentage >= 100 || (userData.Played)) {
             return '<div class="playedIndicator indicator"><span class="material-icons indicatorIcon check" aria-hidden="true"></span></div>';
         }
     }
@@ -100,7 +102,7 @@ export function getChildCountIndicatorHtml(item, options) {
 }
 
 function formatCountIndicator(count) {
-    return count >= 100 ? '99+' : count.toString();
+    return count.toString();
 }
 
 export function getTimerIndicator(item) {
