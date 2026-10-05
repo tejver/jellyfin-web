@@ -25,7 +25,6 @@ function getEditorHtml() {
     html += '<select is="emby-select" id="selectMetadataRefreshMode" label="' + globalize.translate('LabelRefreshMode') + '">';
     html += '<option value="scan" selected>' + globalize.translate('ScanForNewAndUpdatedFiles') + '</option>';
     html += '<option value="missing">' + globalize.translate('SearchForMissingMetadata') + '</option>';
-    html += '<option value="all">' + globalize.translate('ReplaceAllMetadata') + '</option>';
     html += '</select>';
     html += '</div>';
 
