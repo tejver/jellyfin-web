@@ -743,6 +743,7 @@ function setFieldVisibilities(context, item) {
         html += '<option value="alternate">' + globalize.translate('Alternate') + '</option>';
         html += '<option value="regional">' + globalize.translate('Regional') + '</option>';
         html += '<option value="altdvd">' + globalize.translate('AlternateDVD') + '</option>';
+        html += '<option value="alttwo">' + globalize.translate('AlternateOrder2') + '</option>';
 
         context.querySelector('#selectDisplayOrder').innerHTML = html;
     } else {
